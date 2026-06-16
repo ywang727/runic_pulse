@@ -1,0 +1,22 @@
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+runner = [
+    "probe-rs",
+    "run",
+    "--chip", "nRF52840_xxAA",
+    "--log-format", "[{t}] [{f:<13}] [{L}] {s}"
+]
+[build]
+target = "thumbv7em-none-eabihf"
+
+
+rustflags = [
+    "-C", "link-arg=-Map=target/map.txt",  
+]
+
+[env]
+DEFMT_LOG = "info"
+
+
+[alias]
+test-unit = "test --lib --target x86_64-pc-windows-msvc"
+test-hil = "test --test test_volt --test test_sensors --test test_gps --test test_lte"

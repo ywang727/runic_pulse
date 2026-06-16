@@ -1,0 +1,100 @@
+[package]
+edition = "2024"
+name = "runic_pulse"
+version = "0.1.0"
+authors = ["Yong Wang <maswangy@gmail.com>"]
+resolver = "2"
+ 
+
+[dependencies]
+defmt = "1.0"
+defmt-rtt = "1.1"
+bitflags = { version = "2", default-features = false }
+embassy-futures = { git = "https://github.com/embassy-rs/embassy.git", rev = "4c9a8998805b95d472b5e8137b16588369c2a8b6" }
+
+
+embedded-hal = "1.0.0"
+embedded-hal-async = "1.0.0"
+embedded-io = "0.7"
+embedded-io-async = "0.7"
+embedded-storage = "0.3.1"
+cortex-m-rt = "0.7.3"
+
+embassy-executor = { git = "https://github.com/embassy-rs/embassy.git", rev = "4c9a8998805b95d472b5e8137b16588369c2a8b6", features = [
+    "arch-cortex-m",
+    "executor-thread",
+    "defmt",
+    "executor-interrupt",
+] }
+embassy-sync = { git = "https://github.com/embassy-rs/embassy.git", rev = "4c9a8998805b95d472b5e8137b16588369c2a8b6" }
+embassy-time = { git = "https://github.com/embassy-rs/embassy.git", rev = "4c9a8998805b95d472b5e8137b16588369c2a8b6", features = [
+    "defmt",
+    "defmt-timestamp-uptime",
+] }
+
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+embassy-nrf = { git = "https://github.com/embassy-rs/embassy.git", rev = "4c9a8998805b95d472b5e8137b16588369c2a8b6", features = [
+    "defmt",
+    "nrf52840",
+    "time-driver-rtc1",
+    "gpiote",
+    "unstable-pac",
+    "time",
+    "nfc-pins-as-gpio",
+] }
+assign-resources = "0.5.0"
+panic-persist = { version = "0.3", features = ["custom-panic-handler", "utf8"] }
+statig = { version = "0.4.1", features = ["async"] }
+veml6030 = { git = "https://github.com/ywang727/veml6030.git", package = "veml6030_driver" }
+static_cell = "2.1.1"
+embassy-embedded-hal = { git = "https://github.com/embassy-rs/embassy.git", rev = "4c9a8998805b95d472b5e8137b16588369c2a8b6", features = [
+    "defmt",
+] }
+bme280 = { git = "https://github.com/ywang727/bme280.git", package = "bme280_driver" }
+heapless = { version = "0.8", features = ["defmt-03"] }
+bbqueue = { version = "0.5" }
+
+[build-dependencies]
+built = { version = "0.8.0", features = ["chrono", "git2"] }
+
+[profile.release]
+debug = 2
+lto = true
+opt-level = 'z'
+
+[profile.dev]
+debug = 2
+lto = true
+opt-level = "z"
+
+
+[features]
+default = ["board-work"]
+board-nrf52840dk = []
+board-work = []
+test-utils = []
+
+[[test]]
+name = "test_volt"
+harness = false
+
+[[test]]
+name = "test_sensors"
+harness = false
+
+[[test]]
+name = "test_gps"
+harness = false
+
+[[test]]
+name = "test_lte"
+harness = false
+
+[dev-dependencies]
+defmt-test = "0.3"
+
+[[test]]
+name = "test_defmt_example"
+harness = false
+
+
