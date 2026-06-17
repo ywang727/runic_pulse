@@ -1,25 +1,32 @@
-name: Test Template Generation
+name: CI
 
 on:
   push:
-    # Run on the main branch
     branches:
       - main
-    # Releases are tags named 'v<version>', and must have the "major.minor.micro", for example: "0.1.0".
-    # Release candidates are tagged as `v<version>-rc<num>`, for example: "0.1.0-rc1".
     tags:
       - "v*"
-  # Also on PRs, just be careful not to publish anything
   pull_request:
-  # Allow manual triggering
   workflow_dispatch:
-
 
 jobs:
   ci:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      - name: Build
-        run: ./ci.sh
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          targets: thumbv7em-none-eabihf
+
+      - name: Rust Cache
+        uses: swatinem/rust-cache@v2
+
+      - name: Build firmware
+        run: cargo build --release
+
+      - name: Run unit tests
+        run: cargo test --lib --target x86_64-unknown-linux-gnu
+
