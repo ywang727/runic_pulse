@@ -8,10 +8,11 @@ runner = [
 [build]
 target = "thumbv7em-none-eabihf"
 
-
+[target.thumbv7em-none-eabihf]
 rustflags = [
     "-C", "link-arg=-Map=target/map.txt",  
 ]
+
 
 [env]
 DEFMT_LOG = "info"
